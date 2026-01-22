@@ -1,11 +1,14 @@
-import React from 'react';
-import { Slot } from 'expo-router';
-import { AuthProvider } from '../src/contexts';
+import { Slot, Stack } from "expo-router";
+import "./../global.css"
+import { LoaderProvider } from "@/context/LoaderContext";
+import { AuthProvider } from "@/context/AuthContext";
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <Slot />
-    </AuthProvider>
+    <LoaderProvider>
+      <AuthProvider>
+        <Slot />
+      </AuthProvider>
+    </LoaderProvider>
   );
 }
